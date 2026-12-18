@@ -1,8 +1,11 @@
 export function Footer() {
   return (
-    <footer className="border-t">
-      <div className="site-container py-8 text-center text-sm text-neutral-500">
-        <div>© 2026 Jinmo Lee · NUMS AI · SNU CSE</div>
+    <footer className="site-footer">
+      <div className="site-container">
+        © Copyright {new Date().getFullYear()} Jinmo Lee. Design inspired by{" "}
+        <a href="https://chessjeong.github.io/">Minho Jeong</a> and{" "}
+        <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Hosted by{" "}
+        <a href="https://pages.github.com/">GitHub Pages</a>.
       </div>
     </footer>
   );

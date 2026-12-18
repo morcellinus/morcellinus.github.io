@@ -1,31 +1,39 @@
+import "@fontsource/roboto/latin-300.css";
+import "@fontsource/roboto/latin-300-italic.css";
+import "@fontsource/roboto/latin-400.css";
+import "@fontsource/roboto/latin-500.css";
+import "@fontsource/roboto/latin-700.css";
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
+import "@fortawesome/fontawesome-free/css/brands.min.css";
+import "academicons/css/academicons.min.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
-import Link from "next/link";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: "Jinmo Lee | NUMS AI & SNU CSE",
+  title: { default: "Jinmo Lee", template: "%s | Jinmo Lee" },
   description: "Jinmo Lee, Founding Research Scientist at NUMS AI and PhD student at SNU CSE, researching tabular foundation models and heterogeneous graphs.",
   metadataBase: new URL("https://morcellinus.github.io"),
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#003478" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, colorScheme: "light dark" };
 
 const analyticsId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html:
+          "try { const t=localStorage.getItem('theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t } catch {}"
+        }} />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <header className="bg-[#003478]">
-          <div className="site-container flex flex-col items-start justify-between gap-1 py-3 sm:flex-row sm:items-center sm:gap-6 sm:py-4">
-            <Link href="/" className="text-lg font-bold tracking-tight text-white hover:opacity-80 transition">morcellinus</Link>
-            <NavBar />
-          </div>
-        </header>
+        <NavBar />
         <main id="main-content" className="site-container site-main">{children}</main>
         <Footer />
         {analyticsId && (

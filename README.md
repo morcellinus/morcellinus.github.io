@@ -19,7 +19,8 @@ npm run dev
 ## Customize
 - Edit copy in `app/**/*.tsx`.
 - Update publications, awards, talks, and teaching in `lib/profile.ts`. Publication URLs are attached to their titles.
-- Update professional profile links in `components/ContactLinks.tsx`.
+- Choose the homepage papers and their order in `selectedPapers` in `lib/profile.ts`. The full list is at `/publications/`. The previous `/research/` route stays available for older links.
+- Update professional profile links in `socialLinks` in `lib/profile.ts`.
 - Shared mobile layouts and typography are in `app/globals.css`; navigation is in `components/NavBar.tsx`.
 - Add new tabs by creating `app/<route>/page.tsx` and linking it in `components/NavBar.tsx`.
 
